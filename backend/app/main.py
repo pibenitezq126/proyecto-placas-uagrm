@@ -20,8 +20,10 @@ sys.modules['matplotlib.pyplot'] = MagicMock()
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import plates
 from app.config.settings import settings
+from app.api.v1 import plates
+from app.api.v1.vehicles import router as vehicles_router
+from app.api.v1.university_persons import router as university_persons_router
 
 
 @asynccontextmanager
@@ -71,4 +73,14 @@ app.include_router(
     plates.router,
     prefix="/api/v1/plates",
     tags=["Placas"],
+)
+app.include_router(
+    vehicles_router,
+    prefix="/api/v1/vehicles",
+    tags=["Vehicles"],
+)
+app.include_router(
+    university_persons_router,
+    prefix="/api/v1/university-persons",
+    tags=["University Persons"],
 )
